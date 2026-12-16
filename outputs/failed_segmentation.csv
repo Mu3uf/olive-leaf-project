@@ -1,0 +1,70 @@
+split,path,label,error
+train,..\data\Raw_Images\Dasineura oleae\18.jpg.jpeg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Dasineura oleae\11.jpg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic284.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Dasineura oleae\72.jpg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Dasineura oleae\25.jpg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\54.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\150.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\175.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\53.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Dasineura oleae\25.jpg.jpeg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic253.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\156.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic21.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\166.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\158.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\9.jpg.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\39.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic244.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic241.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Prays oleae\31.jpg,2,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\157.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\162.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\18.jpg.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\57.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Dasineura oleae\46.jpg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic237.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\147.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic180.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\41.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\163.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\36.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic224.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\152 (2).jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\176.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic15.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\94.jpg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\39.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic288.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic207.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic267.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\nutrient_deficiency\11.jpg.jpeg,4,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic228.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\154.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\152.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Dasineura oleae\30.jpg.jpeg,0,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic183.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\171.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\173.jpeg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Healthy\pic30.jpeg,1,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\1.jpg,3,Leaf mask is too small. Please check the image.
+train,..\data\Raw_Images\Salinity\138.jpg,3,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\Salinity\4.jpg,3,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\Dasineura oleae\19.jpg.jpeg,0,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\Salinity\151.jpeg,3,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\nutrient_deficiency\40.jpeg,4,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\Healthy\pic243.jpeg,1,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\Healthy\pic193.jpeg,1,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\nutrient_deficiency\38.jpeg,4,Leaf mask is too small. Please check the image.
+val,..\data\Raw_Images\Healthy\pic29.jpeg,1,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Dasineura oleae\1.jpg.jpeg,0,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Salinity\148.jpeg,3,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Prays oleae\8.jpeg,2,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Healthy\pic31.jpeg,1,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Prays oleae\66.jpg,2,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Healthy\pic236.jpeg,1,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Dasineura oleae\26.jpg.jpeg,0,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Salinity\161.jpeg,3,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\Dasineura oleae\70.jpg,0,Leaf mask is too small. Please check the image.
+test,..\data\Raw_Images\nutrient_deficiency\37.jpeg,4,Leaf mask is too small. Please check the image.
