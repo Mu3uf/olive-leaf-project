@@ -3,6 +3,9 @@ import streamlit as st
 import tensorflow as tf
 import numpy as np
 from pathlib import Path
+import tempfile
+
+from image_validator import validate_olive_leaf
 
 # =====================================
 # 1. Model Configuration
@@ -69,6 +72,17 @@ if uploaded_file is not None:
     if st.button("Predict", type="primary"):
 
         try:
+            # Validate original image using CLIP
+            with tempfile.TemporaryDirectory() as temp_dir:
+                image_path = Path(temp_dir) / "uploaded_image.jpg"
+                image_path.write_bytes(uploaded_file.getvalue())
+
+                accepted, _ = validate_olive_leaf(str(image_path))
+
+            if not accepted:
+                st.error("Invalid image. Please upload an olive leaf image.")
+                st.stop()
+
             # Decode image using TensorFlow
             image = tf.io.decode_image(
                 uploaded_file.getvalue(),
