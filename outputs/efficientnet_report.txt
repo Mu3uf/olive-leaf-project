@@ -1,0 +1,11 @@
+                     precision    recall  f1-score   support
+
+    Dasineura oleae      0.882     0.938     0.909        16
+            Healthy      1.000     0.978     0.989        45
+        Prays oleae      0.722     0.929     0.812        14
+           Salinity      0.926     0.893     0.909        28
+nutrient_deficiency      0.833     0.556     0.667         9
+
+           accuracy                          0.911       112
+          macro avg      0.873     0.858     0.857       112
+       weighted avg      0.917     0.911     0.910       112
