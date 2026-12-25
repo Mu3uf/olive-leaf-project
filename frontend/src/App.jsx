@@ -238,7 +238,7 @@ const About = () => (
           Olive Leaf Detection is a graduation project by students of the
           Department of Data Science and Artificial Intelligence, Faculty of
           Information Technology, Al-Ahliyya Amman University, supervised by
-          Dr. Mohammad Alhawarat.
+          Dr. Ahmad Shalaldeh.
         </p>
 
         <ul style={{ margin: 0, paddingLeft: 20, color: "var(--ink)" }}>
