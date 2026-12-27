@@ -6,9 +6,15 @@ const label = (name) => {
 };
 const pct = (p) => (p * 100).toFixed(1) + "%";
  
-// Use the same host the page was opened from, so it also works from a phone on the same Wi-Fi
 
-const API_URL = `https://pour-controversy-admit-debate.trycloudflare.com/predict`;
+
+
+
+const API_URL = `http://${window.location.hostname}:8000/predict`;
+ 
+
+
+
 
 const TYPE = {
   Healthy: "Healthy leaf",
