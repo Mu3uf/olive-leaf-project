@@ -9,8 +9,12 @@ const pct = (p) => (p * 100).toFixed(1) + "%";
 
 
 
+
 const API_URL = `http://${window.location.hostname}:8000/predict`;
  
+
+
+
 
 const TYPE = {
   Healthy: "Healthy leaf",
