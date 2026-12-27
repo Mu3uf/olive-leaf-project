@@ -4,6 +4,8 @@ A web app that classifies olive leaf images into 5 categories (Healthy, Salinity
 
 
 
+
+
 ## Project Structure
 
 ```
@@ -78,5 +80,7 @@ Open the link shown in the terminal (usually `http://localhost:5173`).
 - Mohammad Yousef Suleiman Obeidat
 - Hussein Mohammad Hussein Al-Khazaleh
 
+
 Supervisor: Dr. Ahmad Shalaldeh
+
 Contact: 202120474@ammanu.edu.jo
