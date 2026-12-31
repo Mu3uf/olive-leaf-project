@@ -1,170 +1,104 @@
-
 import { useEffect, useState } from "react";
 import "./index.css";
 import "./App.css";
-import Detect, { INFO } from "./Detect";
+import Detect from "./Detect";
+import { STR, CLS, INFO } from "./i18n";
 
-const PAGES = {
-  home: "Home",
-  diseases: "Leaf problems",
-  detect: "Check a leaf",
-  about: "About",
-};
+const PAGE_IDS = ["home", "diseases", "detect", "about"];
 
 const LeafMark = () => (
   <svg viewBox="0 0 32 32" aria-hidden="true">
     <path d="M4 26C4 12 14 5 28 5c0 14-8 22-20 22" fill="#3d5532" />
-    <path
-      d="M5 27C12 18 18 13 25 8"
-      stroke="#f1e4bf"
-      strokeWidth="2"
-      fill="none"
-      strokeLinecap="round"
-    />
+    <path d="M5 27C12 18 18 13 25 8" stroke="#f1e4bf" strokeWidth="2" fill="none" strokeLinecap="round" />
   </svg>
 );
 
-const HeroArt = () => (
-  <img
-    src="https://www.growables.org/information/TropicalFruit/images/OliveEOL29.jpg"
-    alt="Healthy green olive leaf"
-  />
-);
-
-const Home = () => (
+const HeroArt = ({ alt }) => <img src={img(IMG.Salinity)} alt={alt} />;
+const IMG = {
+  "Dasineura oleae": "Dasineura oleae.png",
+  "Prays oleae": "Prays.png",
+  Salinity: "Salinity.png",
+  nutrient_deficiency: "nutrient_deficiency.png",
+  Healthy: "Healthy.png",
+};
+const img = (file) => `${import.meta.env.BASE_URL}images/${encodeURIComponent(file)}`;
+const Home = ({ t }) => (
   <>
     <section className="hero">
       <div>
-        <span className="eyebrow">AI for olive growers</span>
-        <h1>Spot leaf problems early, protect the harvest</h1>
-        <p className="lead">
-          Upload a photo of an olive leaf. The model checks its condition and explains what the problem is and how to deal with it.
-        </p>
+        <span className="eyebrow">{t.home.eyebrow}</span>
+        <h1>{t.home.h1}</h1>
+        <p className="lead">{t.home.lead}</p>
         <div className="actions">
-          <a className="btn" href="#detect">Check a leaf</a>
-          <a className="btn ghost" href="#diseases">Leaf problems</a>
+          <a className="btn" href="#detect">{t.home.cta1}</a>
+          <a className="btn ghost" href="#diseases">{t.home.cta2}</a>
         </div>
       </div>
-      <div className="hero-art">
-        <HeroArt />
-      </div>
+      <div className="hero-art"><HeroArt alt={t.home.art} /></div>
     </section>
 
-    <h2 style={{ marginTop: 20 }}>How it works</h2>
+    <h2 style={{ marginTop: 20 }}>{t.home.how}</h2>
     <div className="grid steps">
-      {[
-        ["Upload", "Choose a clear photo of one olive leaf."],
-        ["Analyze", "The server confirms it is an olive leaf, then the model classifies it."],
-        ["Act", "Read the likely cause and the suggested steps."],
-      ].map(([t, d], i) => (
-        <article className="card" key={t}>
+      {t.home.steps.map(([title, text], i) => (
+        <article className="card" key={title}>
           <div className="num">{i + 1}</div>
-          <h3>{t}</h3>
-          <p>{d}</p>
+          <h3>{title}</h3>
+          <p>{text}</p>
         </article>
       ))}
     </div>
 
     <div className="band">
-      <h2>Have a leaf to check?</h2>
-      <a className="btn" href="#detect">Start now</a>
+      <h2>{t.home.bandH}</h2>
+      <a className="btn" href="#detect">{t.home.bandBtn}</a>
     </div>
   </>
 );
 
-// ==========================================
-// LEAF PROBLEMS CARDS
-// ==========================================
-
 const DECK = [
-  [
-    "insect",
-    "Insect pest",
-    "Dasineura oleae",
-    "Dasineura oleae",
-    "The olive leaf gall midge. Its larvae cause small swellings (galls) on leaves.",
-    "https://inaturalist-open-data.s3.amazonaws.com/photos/333572933/original.jpg",
-  ],
-  [
-    "insect",
-    "Insect pest",
-    "Prays oleae",
-    "Prays oleae",
-    "The olive moth. Its larvae damage leaves, flowers and fruit.",
-    "https://upload.wikimedia.org/wikipedia/commons/9/9a/Prays_oleae_1.jpg",
-  ],
-  [
-    "soil",
-    "Soil stress",
-    "Salinity",
-    "Salinity",
-    "Too much salt in the soil. Leaf tips and edges can turn brown and dry.",
-    "https://multisite-assets.icl-growingsolutions.com/wp-content/uploads/2022/02/19074640/olives-2-1024x768.jpg",
-  ],
-  [
-    "nutri",
-    "Nutrition",
-    "Nutrient deficiency",
-    "nutrient_deficiency",
-    "Missing nutrients, often seen as yellowing and weak growth.",
-    "https://thegardeningfix.com/wp-content/uploads/2023/03/oq1zh6i3hz181.jpg",
-  ],
-  [
-    "ok",
-    "Healthy leaf",
-    "Healthy",
-    "Healthy",
-    "An even green leaf, silver-gray underneath, with no spots or damage.",
-    "https://www.growables.org/information/TropicalFruit/images/OliveEOL29.jpg",
-  ],
+  ["insect", "Dasineura oleae"],
+  ["insect", "Prays oleae"],
+  ["soil", "Salinity"],
+  ["nutri", "nutrient_deficiency"],
+  ["ok", "Healthy"],
 ];
 
-function PlayCard({ kind, tag, title, infoKey, text, image }) {
-  const [on, setOn] = useState(false);
-  const info = INFO[infoKey];
+const TINT = { insect: "#6f8a4b", soil: "#9a8a5a", nutri: "#b9a93f", ok: "#4f7f45" };
 
+const CardArt = ({ kind }) => (
+  <svg viewBox="0 0 160 110" aria-hidden="true" className="card-art">
+    <g transform="rotate(-25 80 55)">
+      <path d="M10 55Q80 -5 150 55Q80 115 10 55Z" fill={TINT[kind]} />
+      <path d="M10 55H150" stroke="#fffefa" strokeOpacity=".6" strokeWidth="3" />
+      {kind === "insect" && [[55, 42], [85, 66], [110, 46]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="6" fill="#f1e4bf" />)}
+      {kind === "soil" && <path d="M120 40q12 6 22 15M118 62q12 4 22 12" stroke="#5b4a2c" strokeWidth="5" fill="none" strokeLinecap="round" />}
+    </g>
+  </svg>
+);
+
+function PlayCard({ kind, k, t, lang }) {
+  const [on, setOn] = useState(false);
+  const c = CLS[lang][k];
+  const info = INFO[lang][k];
   return (
-    <button
-      className={"flip" + (on ? " on" : "")}
-      onClick={() => setOn(!on)}
-      aria-pressed={on}
-      aria-label={title + ": tap to flip the card"}
-      type="button"
-    >
+    <button className={"flip" + (on ? " on" : "")} onClick={() => setOn(!on)} aria-pressed={on} aria-label={c.name + ": " + t.dis.aria}>
       <span className="flip-in">
         <span className="face front">
-          <span className="corner">
-            <span className={"tag " + (kind === "ok" ? "" : kind)}>{tag}</span>
-          </span>
-
-          <img
-            className="card-photo"
-            src={image}
-            alt={title}
-            loading="lazy"
-          />
-
-          <span className="cname">{title}</span>
-          <span className="flip-hint">Tap to flip</span>
+          <span className="corner"><span className={"tag " + (kind === "ok" ? "" : kind)}>{c.type}</span></span>
+          <img className="card-photo" src={img(IMG[k])} alt={c.name} loading="lazy" />
+          <span className="cname">{c.name}</span>
+          <span className="flip-hint">{t.dis.flipHint}</span>
         </span>
-
         <span className="face back">
-          <span className="cname">{title}</span>
-          <span className="btext">{text}</span>
-
+          <span className="cname">{c.name}</span>
+          <span className="btext">{c.short}</span>
           {info.solutions ? (
             <>
-              <span className="bhead">What helps</span>
-              <span className="blist">
-                {info.solutions.map(([t]) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </span>
+              <span className="bhead">{t.dis.helps}</span>
+              <span className="blist">{info.solutions.map(([title]) => <span key={title}>{title}</span>)}</span>
             </>
           ) : (
-            <span className="btext">
-              Keep inspecting trees regularly to catch problems early.
-            </span>
+            <span className="btext">{t.dis.keep}</span>
           )}
         </span>
       </span>
@@ -172,181 +106,116 @@ function PlayCard({ kind, tag, title, infoKey, text, image }) {
   );
 }
 
-const Diseases = () => (
+const Diseases = ({ t, lang }) => (
   <>
     <header className="pagehead">
-      <span className="eyebrow">Reference</span>
-      <h1>Leaf problems the model recognizes</h1>
-      <p className="lead hide-m">
-        Two are insect pests, one comes from the soil and one from nutrition. A healthy leaf is the fifth class. Tap a card to flip it.
-      </p>
+      <span className="eyebrow">{t.dis.eyebrow}</span>
+      <h1>{t.dis.h1}</h1>
+      <p className="lead hide-m">{t.dis.lead}</p>
     </header>
-
-    <p className="swipe-hint">Swipe to browse, tap a card to flip it</p>
-
+    <p className="swipe-hint">{t.dis.swipe}</p>
     <div className="deck">
-      {DECK.map(([kind, tag, title, infoKey, text, image]) => (
-        <PlayCard
-          key={title}
-          kind={kind}
-          tag={tag}
-          title={title}
-          infoKey={infoKey}
-          text={text}
-          image={image}
-        />
+      {DECK.map(([kind, k]) => (
+        <PlayCard key={k} kind={kind} k={k} t={t} lang={lang} />
       ))}
     </div>
   </>
 );
 
-// ==========================================
-// ABOUT PAGE
-// ==========================================
+const About = ({ t }) => {
+  const a = t.about;
+  return (
+    <>
+      <header className="pagehead">
+        <span className="eyebrow">{a.eyebrow}</span>
+        <h1>{a.h1}</h1>
+        <p className="lead">{a.lead}</p>
+      </header>
 
-const TEAM = [
-  "Musab Fares Fawaz Al-Hamad",
-  "Mohammad Haitham Abdulkareem Al-Najdawi",
-  "Mohammad Yousef Suleiman Obeidat",
-  "Hussein Mohammad Hussein Al-Khazaleh",
-];
+      <section style={{ marginBottom: 28 }}>
+        <h2>{a.whyH}</h2>
+        <p className="lead">{a.why}</p>
+      </section>
 
-const About = () => (
-  <>
-    <header className="pagehead">
-      <span className="eyebrow">About</span>
-      <h1>About Olive Leaf Detection</h1>
-      <p className="lead">
-        A free tool that helps olive growers notice leaf problems early, using just a photo.
-      </p>
-    </header>
+      <section style={{ marginBottom: 28 }}>
+        <h2>{a.whoH}</h2>
+        <article className="card">
+          <p style={{ marginBottom: 12 }}>{a.who}</p>
+          <ul style={{ margin: 0, paddingInlineStart: 20, color: "var(--ink)" }}>
+            {a.team.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </article>
+      </section>
 
-    <section style={{ marginBottom: 28 }}>
-      <h2>Why we built it</h2>
-      <p className="lead">
-        Olive trees are a cornerstone of Jordanian agriculture and rural life.
-        Many leaf problems look alike in the early stages, and a specialist is
-        not always nearby. We built this tool to give growers a quick first
-        check, so they can ask the right questions before the harvest is affected.
-      </p>
-    </section>
+      <div className="cols">
+        <article className="card">
+          <h3>{a.dataH}</h3>
+          <p>{a.data}</p>
+        </article>
+        <article className="card">
+          <h3>{a.relyH}</h3>
+          <p>{a.rely}</p>
+        </article>
+        <article className="card">
+          <h3>{a.impH}</h3>
+          <p>{a.imp}</p>
+        </article>
+      </div>
 
-    <section style={{ marginBottom: 28 }}>
-      <h2>Who is behind it</h2>
-      <article className="card">
-        <p style={{ marginBottom: 12 }}>
-          Olive Leaf Detection is a graduation project by students of the
-          Department of Data Science and Artificial Intelligence, Faculty of
-          Information Technology, Al-Ahliyya Amman University, supervised by
-          Dr. Ahmad Shalaldeh.
-        </p>
+      <div className="band">
+        <h2>{a.bandH}</h2>
+        <a className="btn" href="mailto:202120474@ammanu.edu.jo">{a.bandBtn}</a>
+      </div>
+    </>
+  );
+};
 
-        <ul style={{ margin: 0, paddingLeft: 20, color: "var(--ink)" }}>
-          {TEAM.map((n) => (
-            <li key={n}>{n}</li>
-          ))}
-        </ul>
-      </article>
-    </section>
+const current = () => (PAGE_IDS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
 
-    <div className="cols">
-      <article className="card">
-        <h3>Where the knowledge comes from</h3>
-        <p>
-          We collected hundreds of olive-leaf photos from groves in Mafraq,
-          Salt, and Irbid. The samples were examined in the laboratory with
-          the support of the Faculty of Agriculture at Al-Ahliyya Amman
-          University, and the labels were checked against two plant-disease apps.
-        </p>
-      </article>
-
-      <article className="card">
-        <h3>How much can you rely on it</h3>
-        <p>
-          The EfficientNetB0 model achieved 91.1% accuracy on a separate test
-          set of 112 images. It works best with a clear photo of a single leaf.
-          Some conditions, such as nutrient deficiency, are harder to identify
-          than others.
-        </p>
-      </article>
-
-      <article className="card">
-        <h3>Important</h3>
-        <p>
-          This tool gives an estimate, not a diagnosis. Before applying any
-          treatment, please confirm with an agricultural engineer.
-        </p>
-      </article>
-    </div>
-
-    <div className="band">
-      <h2>Questions or feedback?</h2>
-      <a className="btn" href="mailto:202120474@ammanu.edu.jo">
-        Contact us
-      </a>
-    </div>
-  </>
-);
-
-// ==========================================
-// PAGE NAVIGATION
-// ==========================================
-
-const current = () =>
-  PAGES[location.hash.slice(1)] ? location.hash.slice(1) : "home";
+const savedLang = () => {
+  try { return localStorage.getItem("lang") === "ar" ? "ar" : "en"; } catch { return "en"; }
+};
 
 export default function App() {
   const [page, setPage] = useState(current);
+  const [lang, setLang] = useState(savedLang);
+  const t = STR[lang];
+  const dir = lang === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
-    const change = () => {
-      setPage(current());
-      window.scrollTo(0, 0);
-    };
-
+    const change = () => { setPage(current()); window.scrollTo(0, 0); };
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
 
-  const View = {
-    home: Home,
-    diseases: Diseases,
-    about: About,
-  }[page];
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = dir;
+    try { localStorage.setItem("lang", lang); } catch { /* storage may be blocked */ }
+  }, [lang, dir]);
+
+  const View = { home: Home, diseases: Diseases, about: About }[page];
 
   return (
-    <div className={"app " + page}>
+    <div className={"app " + page} dir={dir} lang={lang}>
       <div className="topbar">
         <div className="topbar-in">
-          <a className="brand" href="#home">
-            <LeafMark />
-            Olive Leaf Detection
-          </a>
-
+          <a className="brand" href="#home"><LeafMark />{t.brand}</a>
           <nav className="links" aria-label="Main">
-            {Object.entries(PAGES).map(([id, name]) => (
-              <a
-                key={id}
-                href={"#" + id}
-                aria-current={page === id ? "page" : undefined}
-              >
-                {name}
-              </a>
+            {PAGE_IDS.map((id) => (
+              <a key={id} href={"#" + id} aria-current={page === id ? "page" : undefined}>{t.nav[id]}</a>
             ))}
+            <button className="langbtn" onClick={() => setLang(lang === "en" ? "ar" : "en")}>{t.langBtn}</button>
           </nav>
         </div>
       </div>
-
       <main className="page">
-        <div hidden={page !== "detect"}>
-          <Detect />
-        </div>
-        {View && <View />}
+        <div hidden={page !== "detect"}><Detect t={t} lang={lang} /></div>
+        {View && <View t={t} lang={lang} />}
       </main>
-
-      <footer className="foot">
-        Olive leaf project · Results are model estimates, not a replacement for an agricultural specialist.
-      </footer>
+      <footer className="foot">{t.foot}</footer>
     </div>
   );
 }
